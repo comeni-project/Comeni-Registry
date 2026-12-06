@@ -18,3 +18,28 @@ name: gene annotation (GTF)
 explain: >-
   A table of where each gene and its exons lie on the genome. It comes from the same source and
   release as your reference genome (Ensembl, GENCODE or UCSC), so that the two agree.
+# Standard references (comeni-labs#514): downloaded once per machine when someone switches
+# downloads on, and used only if the file's sha256 matches. Each checksum was taken by
+# streaming the file itself. A `set` is one choice: genome and annotation of one release.
+standard:
+  - set: r64-ensembl-115
+    label: Yeast R64-1-1 · Ensembl 115
+    url: https://ftp.ensembl.org/pub/release-115/gtf/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.115.gtf.gz
+    sha256: 5b20bb9a1ab7068fee9148f646ca1c12e68d656faddd5fde4ec8537dd26b9e89
+    size: 595453
+    unpack: gzip
+    licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)
+  - set: grch38-ensembl-116
+    label: Human GRCh38 · Ensembl 116
+    url: https://ftp.ensembl.org/pub/release-116/gtf/homo_sapiens/Homo_sapiens.GRCh38.116.gtf.gz
+    sha256: ed992f0eac7197d9627bda618f8f831ba355c95bd5d0796af785387d462828b6
+    size: 141121632
+    unpack: gzip
+    licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)
+  - set: grcm39-ensembl-116
+    label: Mouse GRCm39 · Ensembl 116
+    url: https://ftp.ensembl.org/pub/release-116/gtf/mus_musculus/Mus_musculus.GRCm39.116.gtf.gz
+    sha256: 5c29fd9e3157cf40fdbbf76ab25bfe7f79aa61313e0b672664ddb0cb251c02e1
+    size: 107856522
+    unpack: gzip
+    licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)

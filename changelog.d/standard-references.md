@@ -1,0 +1,1 @@
+`genome.fasta` and `annotation.gtf` offer standard references (`standard:`): yeast R64-1-1 (Ensembl 115), human GRCh38 and mouse GRCm39 (Ensembl 116), each pinned by sha256 and size and downloaded once per machine when a person switches downloads on. Needs the engine that reads `standard:` on a type (comeni-labs#514).
