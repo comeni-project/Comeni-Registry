@@ -24,3 +24,28 @@ explain: >-
   The genome sequence of your organism, which your reads are aligned against. Take it from
   Ensembl, GENCODE or UCSC, and note the release: your gene annotation must come from the same
   one.
+# Standard references (comeni-labs#514): downloaded once per machine when someone switches
+# downloads on, and used only if the file's sha256 matches. Each checksum was taken by
+# streaming the file itself. A `set` is one choice: genome and annotation of one release.
+standard:
+  - set: r64-ensembl-115
+    label: Yeast R64-1-1 · Ensembl 115
+    url: https://ftp.ensembl.org/pub/release-115/fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
+    sha256: a9953096d6a041a01a4cb5352b0232ee9373bf4c050fb23cb7ae673b2e1bb528
+    size: 3784201
+    unpack: gzip
+    licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)
+  - set: grch38-ensembl-116
+    label: Human GRCh38 · Ensembl 116
+    url: https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+    sha256: d8c3af0094a7bba6125763bad779ec18a81483c739c6ed122094bdf86c187b92
+    size: 881964081
+    unpack: gzip
+    licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)
+  - set: grcm39-ensembl-116
+    label: Mouse GRCm39 · Ensembl 116
+    url: https://ftp.ensembl.org/pub/release-116/fasta/mus_musculus/dna/Mus_musculus.GRCm39.dna.primary_assembly.fa.gz
+    sha256: c661d19cfdbbee7ffbafa9bffb44581c6306480b9fef7b70e1d9c173782d370f
+    size: 806418890
+    unpack: gzip
+    licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)

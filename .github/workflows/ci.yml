@@ -27,7 +27,7 @@ env:
   #
   # Bumping this is a deliberate commit in *this* repository, and each tool's README regenerates
   # in the same diff — which is the whole reason those pages are committed rather than published.
-  ENGINE_REF: 5e27114faf6443e5a62ce9b96746bd5f8d5a87db
+  ENGINE_REF: 30624da5d5bd0f55c484680181cb8f220153ca17
 
 jobs:
   check:
