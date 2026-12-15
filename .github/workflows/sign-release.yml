@@ -28,7 +28,7 @@ env:
   # The engine that writes the manifest: `mendel manifest` and the digest it uses. The same
   # pinning convention as `ci.yml`, and bumped with it: a manifest must be computed the way the
   # installations that read it compute digests.
-  ENGINE_REF: f10761cf5e974990645c5af46ff9c4edc22b037f
+  ENGINE_REF: 057baba4ccf573ad8e5654021950f2b1767b862d
 
 jobs:
   sign:
