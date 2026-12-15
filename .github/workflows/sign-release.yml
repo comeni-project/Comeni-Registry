@@ -1,0 +1,69 @@
+name: sign release
+
+# Every release is signed, so an installation can tell this registry's code from anyone else's.
+#
+# A release carries Python that runs on a lab's own server against people's files: the format
+# readers, codecs and code measurers under `measurers/`. Comeni checks this signature when it
+# follows a release, and checks each piece's files against the signed manifest before the piece
+# runs (comeni-labs#661).
+#
+# **Keyless (Sigstore).** No key exists to store, rotate or lose: GitHub's OIDC token proves this
+# workflow, in this repository, ran for this tag, and Sigstore records the signature in its
+# public transparency log. Comeni accepts exactly that signer:
+#   https://github.com/comeni-project/comeni-registry/.github/workflows/sign-release.yml@refs/tags/<tag>
+# so renaming or moving this file is a change Comeni must make too.
+#
+# Releases are published by the forge (Mendel's worker, with its token), which triggers this.
+# The signature arrives a minute later; Comeni looks again while a release is unsigned.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write # attach the two files to the release
+  id-token: write # the OIDC token Sigstore signs with
+
+env:
+  # The engine that writes the manifest: `mendel manifest` and the digest it uses. The same
+  # pinning convention as `ci.yml`, and bumped with it: a manifest must be computed the way the
+  # installations that read it compute digests.
+  ENGINE_REF: f10761cf5e974990645c5af46ff9c4edc22b037f
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+
+      - name: Install the engine at the pinned commit
+        run: |
+          uv tool install \
+            "mendel-compiler @ git+https://github.com/comeni-project/Comeni-Labs@${ENGINE_REF}#subdirectory=packages/mendel-compiler"
+
+      - name: Write the manifest
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: mendel manifest --registry . --tag "$TAG" --commit "$(git rev-parse HEAD)" > "$RUNNER_TEMP/layer-manifest.json"
+
+      - name: Sign it, and check the signature names this workflow and this tag
+        uses: sigstore/gh-action-sigstore-python@790bc6befb9d733738f18d8f895854b453640ec9 # v3.5.0
+        with:
+          inputs: ${{ runner.temp }}/layer-manifest.json
+          verify: true
+          verify-cert-identity: https://github.com/comeni-project/comeni-registry/.github/workflows/sign-release.yml@refs/tags/${{ github.event.release.tag_name }}
+          verify-oidc-issuer: https://token.actions.githubusercontent.com
+          # Attached below, by name: Comeni looks for exactly these two files.
+          release-signing-artifacts: false
+
+      - name: Attach the manifest and its signature to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" --clobber \
+            "$RUNNER_TEMP/layer-manifest.json" \
+            "$RUNNER_TEMP/layer-manifest.json.sigstore.json"
