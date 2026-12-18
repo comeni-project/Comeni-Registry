@@ -10,8 +10,9 @@ name: sign release
 # **Keyless (Sigstore).** No key exists to store, rotate or lose: GitHub's OIDC token proves this
 # workflow, in this repository, ran for this tag, and Sigstore records the signature in its
 # public transparency log. Comeni accepts exactly that signer:
-#   https://github.com/comeni-project/comeni-registry/.github/workflows/sign-release.yml@refs/tags/<tag>
-# so renaming or moving this file is a change Comeni must make too.
+#   https://github.com/comeni-project/Comeni-Registry/.github/workflows/sign-release.yml@refs/tags/<tag>
+# spelled as GitHub names this repository, case and all (an identity is compared exactly), so
+# renaming the repository or moving this file is a change Comeni must make too.
 #
 # Releases are published by the forge (Mendel's worker, with its token), which triggers this.
 # The signature arrives a minute later; Comeni looks again while a release is unsigned.
@@ -54,7 +55,7 @@ jobs:
         with:
           inputs: ${{ runner.temp }}/layer-manifest.json
           verify: true
-          verify-cert-identity: https://github.com/comeni-project/comeni-registry/.github/workflows/sign-release.yml@refs/tags/${{ github.event.release.tag_name }}
+          verify-cert-identity: https://github.com/comeni-project/Comeni-Registry/.github/workflows/sign-release.yml@refs/tags/${{ github.event.release.tag_name }}
           verify-oidc-issuer: https://token.actions.githubusercontent.com
           # Attached below, by name: Comeni looks for exactly these two files.
           release-signing-artifacts: false

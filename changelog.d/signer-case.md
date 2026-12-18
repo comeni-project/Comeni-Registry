@@ -1,0 +1,1 @@
+The release signature names the repository as GitHub spells it, `Comeni-Registry`: v0.9.0 was published unsigned because the workflow checked for `comeni-registry` and Sigstore compares identities exactly. Needs comeni-labs#666.
