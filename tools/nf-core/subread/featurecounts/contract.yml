@@ -27,6 +27,14 @@ params:
     via: ext
     key: args
     template: "-Q {value}"
+ext_args:
+  template: "--countReadPairs"
+  because: >-
+    A counts matrix counts fragments: one per read pair, as tools that test differences between
+    samples assume. The module passes `-p` for paired reads, and featureCounts 2.0.2 and later
+    then counts each read of a pair on its own unless also given `--countReadPairs`, which
+    doubled every paired-end count (measured on yeast reads: 79,370 counted, 40,494 pairs;
+    Comeni-Labs, 2026-12-21). Single-end reads are counted the same with it or without.
 priority: 0
 # The GTF is one annotation for every sample, so pairing each BAM against it is exactly what
 # is wanted and `broadcast` says so out loud. This was the emitter's unconditional default:
