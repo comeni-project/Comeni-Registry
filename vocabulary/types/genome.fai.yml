@@ -8,3 +8,5 @@ explain: >-
   samtools faidx. It lets a tool read any region, and the pipeline add up the genome's length.
 states: []
 grain: study
+# The endings a file of this type has, without compression: how a file is recognised as it.
+extensions: [.fai]
