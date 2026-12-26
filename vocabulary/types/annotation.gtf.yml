@@ -43,3 +43,5 @@ standard:
     size: 107856522
     unpack: gzip
     licence: Ensembl places no restrictions on the use of its data (https://www.ensembl.org/info/about/legal/)
+# The endings a file of this type has, without compression: how a file is recognised as it.
+extensions: [.gtf]

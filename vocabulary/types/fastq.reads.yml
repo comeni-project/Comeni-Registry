@@ -33,3 +33,5 @@ name: sequencing reads (FASTQ)
 explain: >-
   The reads your sequencer produced, one file per sample, or two when the reads are paired. Your
   sequencing facility delivers them, usually compressed (.fastq.gz).
+# The endings a file of this type has, without compression: how a file is recognised as it.
+extensions: [.fq, .fastq]

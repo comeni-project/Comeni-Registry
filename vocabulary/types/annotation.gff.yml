@@ -6,3 +6,5 @@ entry_channel: 'Channel.fromPath(params.{param}, checkIfExists: true).map { f ->
 name: reference annotation (GFF)
 explain: Genomic features in GFF format for the reference genome, shared across the
   run. Usually supplied with the reference genome or produced by an annotation tool.
+# The endings a file of this type has, without compression: how a file is recognised as it.
+extensions: [.gff, .gff3]
